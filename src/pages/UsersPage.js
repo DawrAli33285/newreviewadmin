@@ -46,7 +46,7 @@ export default function UsersPage() {
   };
 
   const handleDelete = async (userId) => {
-    alert(userId)
+    
     if (window.confirm('Are you sure you want to delete this user?')) {
       try {
         let token = localStorage.getItem('token');
@@ -55,7 +55,7 @@ export default function UsersPage() {
             Authorization: `Bearer ${token}`
           }
         });
-        setUsers(users.filter(user => user._id !== userId));
+        getUsers();
       } catch (e) {
         console.error('Error deleting user:', e);
         alert('Failed to delete user');

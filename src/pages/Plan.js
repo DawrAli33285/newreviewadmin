@@ -176,13 +176,17 @@ if(e?.response?.data?.error){
   };
 
   const filteredPlans = plans.filter(plan => {
-    const matchesSearch = plan.planName?.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchesSearch = !searchTerm || plan.planName?.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesType = !typeFilter || 
       (typeFilter === 'unlimited' && plan.unlimited) ||
       (typeFilter === 'limited' && !plan.unlimited);
     
     return matchesSearch && matchesType;
   });
+
+  console.log("FILTERED PLANS")
+  console.log(filteredPlans)
+
 
   return (
     <>
@@ -303,14 +307,15 @@ if(e?.response?.data?.error){
                 filteredPlans.map((plan) => (
                   <tr key={plan._id} className="hover:bg-gray-50 transition-colors">
                     <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="text-sm font-medium text-gray-900">{plan.planName}</div>
+                      <div className="text-sm font-medium text-gray-900">{plan?.planName?plan?.planName:plan?.name}</div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="text-sm text-gray-900">
                         {plan.unlimited ? (
                           <span className="font-medium text-green-600">Unlimited</span>
                         ) : (
-                          plan.reviewsAllowed?.toLocaleString()
+                          plan?.
+                          reviewsAllowed?.toString()
                         )}
                       </div>
                     </td>
