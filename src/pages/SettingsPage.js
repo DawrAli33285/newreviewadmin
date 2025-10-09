@@ -31,12 +31,12 @@ export default function SettingsPage() {
   };
 
   const handleClearCache = () => {
-    console.log('Clearing cache...');
+  
     alert('Cache cleared successfully!');
   };
 
   const handleExportData = () => {
-    console.log('Exporting data...');
+   
     alert('Data export initiated!');
   };
 

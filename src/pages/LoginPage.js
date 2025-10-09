@@ -25,9 +25,9 @@ export default function LoginPage() {
       return;
     }
     
-    console.log('Login:', { email, password });
+   
    let response=await axios.post(`${BASE_URL}/admin/login`,{email,password})
- console.log(response.data)
+ 
  localStorage.setItem('token',response.data.token)
  toast.success("User registered sucessfully",{containerId:"loginPage"})
  navigate('/admin')

@@ -35,7 +35,7 @@ export default function PlanManagement() {
     try{
 
         let response=await axios.get(`${BASE_URL}/getPlans`)
-        console.log(response.data)
+       
         setPlans(response.data.plans)
         setLoading(false);
     }catch(e){
@@ -141,7 +141,7 @@ export default function PlanManagement() {
       handleCloseModal();
 
    }catch(e){
-    console.log(e.message)
+   
 if(e?.response?.data?.error){
     toast.error(e?.response?.data?.error,{containerId:"plansPage"})
 }else{
@@ -156,7 +156,7 @@ if(e?.response?.data?.error){
         let response=await axios.delete(`${BASE_URL}/deletePlan/${planId}`)
         setPlans(prev => prev.filter(p => p._id !== planId));
     }catch(e){
-        console.log(e.message)
+     
         if(e?.response?.data?.error){
             toast.error(e?.response?.data?.error,{containerId:"plansPage"})
         }else{
@@ -184,8 +184,6 @@ if(e?.response?.data?.error){
     return matchesSearch && matchesType;
   });
 
-  console.log("FILTERED PLANS")
-  console.log(filteredPlans)
 
 
   return (

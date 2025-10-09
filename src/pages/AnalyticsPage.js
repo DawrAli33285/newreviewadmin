@@ -43,10 +43,10 @@ export default function AnalyticsDashboard() {
           Authorization:`Bearer ${token}`
         }
       });
-      console.log(response.data);
+    
       setAnalytics(response.data.analytics);
     } catch (e) {
-      console.log(e.message);
+
       toast.error('Failed to load analytics data');
     } finally {
       setLoading(false);

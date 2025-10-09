@@ -58,7 +58,7 @@ export default function SignupPage() {
 navigatae('/admin')
   },1500)
   }catch(e){
-    console.log(e.message)
+ 
 if(e?.response?.data?.error){
   toast.error(e?.response?.data?.error,{containerId:"signupPage"})
 }else{

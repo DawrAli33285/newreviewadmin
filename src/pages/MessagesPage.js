@@ -19,7 +19,7 @@ export default function ContactManagement() {
 
   const handleRefresh = () => {
  
-    console.log('Refreshing data...');
+    
   };
 
   const handleClearFilters = () => {

@@ -27,7 +27,7 @@ export default function App() {
         }
       });
 
-      console.log(response.data);
+    
       setDashboardData(response.data);
       setLoading(false);
     } catch (e) {

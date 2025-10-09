@@ -36,7 +36,7 @@ export default function UsersPage() {
         }
       });
 
-      console.log(response.data);
+     
       setUsers(response.data.users);
     } catch (e) {
       console.error('Error fetching users:', e);
